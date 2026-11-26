@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Newspaper.Api.Repositories;
 
- 
+
 public sealed class ArticleRepository(NewspaperDbContext context) : IArticleRepository
 {
     public async Task<Article?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
