@@ -7,6 +7,7 @@ using Newspaper.Api.Extensions;
 using Newspaper.Api.Features;
 using Newspaper.Api.Features.EditorialCms;
 using Newspaper.Api.Features.PublicReader;
+using Newspaper.Api.Infrastructure;
 using Scalar.AspNetCore;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
@@ -35,6 +36,10 @@ public class Program
             options.AddPolicy("AllowAll_NextJsFrontend", policy => policy.WithOrigins("http://localhost:3000").AllowAnyHeader().AllowAnyMethod().AllowAnyOrigin());
         });
 
+        builder.Services.AddProblemDetails();
+
+        builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
         builder.Services.AddHybridCache();
 
         builder.Services.AddSqlServerPersistence(builder.Configuration);
@@ -53,6 +58,10 @@ public class Program
 
             app.UseCors("AllowAll_NextJsFrontend");
         }
+
+        app.UseExceptionHandler();
+
+        app.UseStatusCodePages();
 
         app.UseHttpsRedirection();
 
