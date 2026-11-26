@@ -1,0 +1,20 @@
+root = true
+
+# All files
+[*]
+indent_style = space
+
+# Xml files
+[*.xml]
+indent_size = 2
+
+
+ [*.cs]
+# Always place using statements at the top (outside namespace)
+csharp_using_directive_placement = outside_namespace:suggestion
+
+# Prefer file-scoped namespaces (namespace NewspaperPlatform.Core.Models;)
+csharp_style_namespace_declarations = file_scoped:suggestion
+
+# Enforce that namespaces match the folder structure
+dotnet_style_namespace_match_folder = true:suggestion
