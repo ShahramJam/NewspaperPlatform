@@ -10,9 +10,10 @@ export interface EditionSummary {
   }[];
 }
 
+ 
 export interface BroadsheetSlotDto {
   slotId: string;
-  slotType: "LeadBanner" | "StandardColumn" | "SidebarBrief" | string;
+  slotType: "LeadBanner" | "Feature" | "StandardColumn" | "SidebarBrief" | string;
   columnStart: number;
   columnSpan: number;
   rowOrder: number;
@@ -27,6 +28,7 @@ export interface BroadsheetSlotDto {
     estimatedReadMinutes: number;
   };
 }
+
 
 export interface EditionPageDto {
   mastheadTitle: string;

@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+       
+        destination: "https://localhost:7076/api/:path*",
+      },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -15,3 +23,9 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+ 
+
+ 
+ 
+ 

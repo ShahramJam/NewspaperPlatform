@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newspaper.Api.Contracts;
+using System;
 using System.Collections.Generic;
 
 namespace Newspaper.Api.Features.PublicReader;

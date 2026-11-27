@@ -1,39 +1,70 @@
 // src/types/cms.ts
+
+export type BroadsheetSlotType =
+  | 'LeadBanner'
+  | 'Feature'
+  | 'StandardColumn'
+  | 'SidebarBrief';
+
 export interface ArticleDto {
-  id: number;
+  id: string; // Guid from ASP.NET Core
   slug: string;
   headline: string;
-  subheadline?: string;
-  byline?: string;
-  summary?: string;
-  contentHtml: string;
-  heroImageUrl?: string;
-  estimatedReadMinutes: number;
-  isPublished: boolean;
+  subheadline?: string | null;
+  byline: string;
+  section: string;
+  summary: string;
+  heroImageUrl?: string | null;
+  estimatedReadMinutes?: number;
+  isPublished?: boolean;
+  publishedAt?: string | null;
 }
 
 export interface PageSlotDto {
-  slotId: number;
-  slotType: 'lead' | 'standard' | 'brief' | 'feature';
-  columnStart: number; // 1 to 6
-  columnSpan: number;  // 1 to 6
+  slotId: string;
+  articleId: string; // Guid from ASP.NET Core
+  slotType: BroadsheetSlotType;
+  columnStart: number;
+  columnSpan: number;
   rowOrder: number;
-  articleId: number;
 }
 
-export interface EditionPageDto {
-  id: number;
+export type EditionStatus = 'Draft' | 'Published' | 'Archived';
+
+export interface CmsEditionPageSummary {
+  id: string;
   pageNumber: number;
   slug: string;
   title: string;
-  slots: PageSlotDto[];
+  slotCount: number;
 }
 
-export interface EditionDto {
-  id: number;
+export interface CmsEditionDto {
+  id: string;
   editionCode: string;
   mastheadTitle: string;
-  issueDate: string;
-  status: 'Draft' | 'Published';
-  pages: EditionPageDto[];
+  issueDate: string; // YYYY-MM-DD
+  status: EditionStatus;
+  publishedAt?: string | null;
+  pages: CmsEditionPageSummary[];
+}
+
+export interface CmsArticleDetailDto extends ArticleDto {
+  bodyHtml: string;
+  heroImageCaption?: string | null;
+  createdAt?: string;
+}
+
+export interface UpsertArticlePayload {
+  slug: string;
+  headline: string;
+  subheadline?: string | null;
+  byline: string;
+  section: string;
+  summary: string;
+  bodyHtml: string;
+  heroImageUrl?: string | null;
+  heroImageCaption?: string | null;
+  estimatedReadMinutes: number;
+  isPublished: boolean;
 }

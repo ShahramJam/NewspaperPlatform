@@ -17,3 +17,4 @@ public sealed record CreateEditionRequest
 
     public EditionStatus Status { get; init; } = EditionStatus.Draft;
 }
+ 

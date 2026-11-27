@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Hybrid;
 using Newspaper.Api.Common;
+using Newspaper.Api.Contracts;
 using Newspaper.Api.Contracts.Editions;
 using Newspaper.Api.Data;
 using Newspaper.Api.Data.Entities;
