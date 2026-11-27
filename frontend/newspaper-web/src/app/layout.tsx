@@ -1,13 +1,24 @@
+// src/app/layout.tsx
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Vazirmatn, Noto_Naskh_Arabic } from "next/font/google";
 import "./globals.css";
 
-const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif" });
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const vazirmatn = Vazirmatn({
+  subsets: ["arabic"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const notoNaskh = Noto_Naskh_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "600", "700"],
+  variable: "--font-serif",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "The Daily Chronicle",
-  description: "Digital Broadsheet Edition",
+  title: "روزنامهٔ سپیده",
+  description: "نسخهٔ دیجیتال روزنامه",
 };
 
 export default function RootLayout({
@@ -18,8 +29,8 @@ export default function RootLayout({
   modal: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <body className="bg-[#f3efe8] text-stone-900 antialiased">
+    <html lang="fa" dir="rtl" className={`${vazirmatn.variable} ${notoNaskh.variable}`}>
+      <body className="bg-[#faf8f5] text-stone-950 font-sans antialiased">
         {children}
         {modal}
       </body>

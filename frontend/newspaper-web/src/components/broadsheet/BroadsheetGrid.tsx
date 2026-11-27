@@ -1,3 +1,4 @@
+// src/components/broadsheet/BroadsheetGrid.tsx
 import Link from "next/link";
 import { BroadsheetSlotDto } from "@/lib/types";
 
@@ -16,9 +17,9 @@ export function BroadsheetGrid({ slots }: { slots: BroadsheetSlotDto[] }) {
               style={{
                 gridColumn: `span ${Math.min(slot.columnSpan, 6)} / span ${Math.min(slot.columnSpan, 6)}`,
               }}
-              className="col-span-1 border-b border-stone-300 pb-6 md:border-r md:pr-6 md:last:border-r-0 flex flex-col justify-between group"
+              className="col-span-1 border-b border-stone-300 pb-6 md:border-e md:pe-6 md:last:border-e-0 flex flex-col justify-between group"
             >
-              <Link href={`/article/${article.slug}`} className="block space-y-2.5">
+              <Link href={`/article/${article.slug}`} className="block space-y-3">
                 {article.heroImageUrl && isLead && (
                   <div className="overflow-hidden border border-stone-300 mb-3">
                     <img
@@ -30,7 +31,7 @@ export function BroadsheetGrid({ slots }: { slots: BroadsheetSlotDto[] }) {
                 )}
 
                 <h2
-                  className={`font-serif font-bold text-stone-950 group-hover:text-stone-700 leading-tight ${
+                  className={`font-serif font-bold text-stone-950 group-hover:text-stone-700 leading-snug ${
                     isLead ? "text-3xl md:text-4xl" : "text-xl md:text-2xl"
                   }`}
                 >
@@ -38,16 +39,16 @@ export function BroadsheetGrid({ slots }: { slots: BroadsheetSlotDto[] }) {
                 </h2>
 
                 {article.subheadline && (
-                  <p className="font-serif italic text-stone-700 text-base leading-snug">
+                  <p className="font-serif text-stone-700 text-base leading-relaxed">
                     {article.subheadline}
                   </p>
                 )}
 
-                <p className="text-xs uppercase tracking-wider text-stone-500 font-medium">
-                  By {article.byline} · {article.estimatedReadMinutes} min read
+                <p className="text-xs text-stone-500 font-medium">
+                  نوشتهٔ {article.byline} · زمان مطالعه: {article.estimatedReadMinutes.toLocaleString("fa-IR")} دقیقه
                 </p>
 
-                <p className="font-serif text-stone-800 text-sm md:text-base leading-relaxed text-justify">
+                <p className="font-serif text-stone-800 text-sm md:text-base leading-8 text-justify">
                   {article.summary}
                 </p>
               </Link>
@@ -55,9 +56,9 @@ export function BroadsheetGrid({ slots }: { slots: BroadsheetSlotDto[] }) {
               <div className="pt-3">
                 <Link
                   href={`/article/${article.slug}`}
-                  className="text-xs font-bold uppercase tracking-widest text-stone-900 group-hover:underline"
+                  className="text-xs font-bold text-stone-900 group-hover:underline"
                 >
-                  Open Full Story →
+                  ادامهٔ مطلب ←
                 </Link>
               </div>
             </article>
