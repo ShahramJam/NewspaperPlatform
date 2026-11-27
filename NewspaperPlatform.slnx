@@ -2,7 +2,15 @@
   <Folder Name="/backend/">
     <Project Path="backend/Newspaper.Api/Newspaper.Api.csproj" />
   </Folder>
+  <Folder Name="/frontend/">
+    <Project Path="frontend/newspaper-web/newspaper-web.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
   </Folder>
+  
+   
 </Solution>
